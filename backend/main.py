@@ -1,29 +1,33 @@
+
 import os
 
 from backend.pdf_reader import extract_text
 from backend.chunker import split_text
 from backend.embeddings import create_embeddings
 from backend.vector_store import store_chunks
-from backend.rag import answer_question
+from backend.agent import run_agent
+
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+
 app = FastAPI()
 
-# Allow our frontend to communicate with the backend
+
+# Allow frontend to communicate with backend
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://10.240.177.211:5500",
-        "http://10.78.230.176:5500",
+        "http://10.175.106.35:5500",
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 
 class Question(BaseModel):
@@ -33,17 +37,18 @@ class Question(BaseModel):
 @app.get("/")
 def home():
     return {
-        "message": "Welcome to my PDF Chatbot!"
+        "message": "Welcome to my AI Study Assistant!"
     }
 
 
-
+# AI Agent endpoint
 @app.post("/ask")
 def ask_question(data: Question):
 
     user_question = data.question
 
-    answer = answer_question(user_question)
+    # Send question to AI Agent
+    answer = run_agent(user_question)
 
     return {
         "question": user_question,
@@ -51,7 +56,7 @@ def ask_question(data: Question):
     }
 
 
-
+# PDF upload endpoint
 @app.post("/upload")
 async def upload_pdf(file: UploadFile = File(...)):
 

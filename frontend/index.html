@@ -4,26 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>PDF Chatbot</title>
+    <title>AI Study Assistant</title>
 
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <div class="container">
-      <h1>My PDF Chatbot</h1>
+      <h1>AI Study Assistant</h1>
 
-      <p>Upload your PDF and ask questions!</p>
+      <p>Upload your PDF, ask questions, and get intelligent summaries!</p>
 
+      <!-- PDF Upload -->
       <input type="file" id="pdfFile" accept=".pdf" />
 
+      <!-- Chat Section -->
       <div class="chat-box">
-        <input type="text" id="question" placeholder="Ask a question..." />
+        <input
+          type="text"
+          id="question"
+          placeholder="Ask your AI study assistant..."
+        />
 
-        <button id="askButton">Ask</button>
+        <button id="askButton">Ask AI</button>
       </div>
 
-      <div id="answer">Your answer will appear here.</div>
+      <!-- AI Response -->
+      <div id="answer">Your AI assistant's response will appear here.</div>
     </div>
 
     <script src="script.js"></script>
